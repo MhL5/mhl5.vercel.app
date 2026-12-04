@@ -3,7 +3,6 @@ import {
   CardClassName,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -16,8 +15,7 @@ export type ProjectCardProps = {
   title: string;
   href?: `https://${string}`;
   description: string;
-  technologies: string[];
-  status: "in progress" | "completed" | "coming soon";
+  status?: "coming soon";
   className?: string;
 } & (
   | {
@@ -32,7 +30,6 @@ export default function ProjectCard({
   title,
   href,
   description,
-  technologies,
   className,
   status,
   ...props
@@ -67,19 +64,9 @@ export default function ProjectCard({
         />
       )}
 
-      <CardHeader className="mt-2.25 mb-auto w-full px-2">
+      <CardHeader className="mt-2.25 w-full px-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="text-base">{title}</CardTitle>
-          {status === "in progress" && (
-            <Badge variant="warning" className="capitalize">
-              {status}
-            </Badge>
-          )}
-          {status === "completed" && (
-            <Badge variant="success" className="capitalize">
-              {status}
-            </Badge>
-          )}
           {status === "coming soon" && (
             <Badge variant="info" className="capitalize">
               {status}
@@ -88,23 +75,11 @@ export default function ProjectCard({
         </div>
       </CardHeader>
 
-      <CardContent className="mb-auto flex w-full flex-col px-2 pt-2">
+      <CardContent className="mb-auto flex w-full flex-col px-3">
         <CardDescription className="w-full text-pretty text-muted-foreground">
           {description}
         </CardDescription>
       </CardContent>
-
-      {technologies && technologies.length > 0 && (
-        <CardFooter className="mt-auto px-2 pt-2">
-          <div className="flex flex-wrap gap-1">
-            {technologies?.map((tag) => (
-              <Badge className="text-xs" variant="outline" key={tag}>
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        </CardFooter>
-      )}
     </Link>
   );
 }

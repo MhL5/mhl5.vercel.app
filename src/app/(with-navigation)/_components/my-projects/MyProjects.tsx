@@ -5,7 +5,9 @@ import anywriteImg from "@/app/(with-navigation)/_components/my-projects/assets/
 import appleAppsImg from "@/app/(with-navigation)/_components/my-projects/assets/apple-apps.png";
 import kafshMeImg from "@/app/(with-navigation)/_components/my-projects/assets/kafsh-me.png";
 import pingRoomImg from "@/app/(with-navigation)/_components/my-projects/assets/pingroom.png";
+import stopifyImg from "@/app/(with-navigation)/_components/my-projects/assets/stopify.png";
 import vsimImg from "@/app/(with-navigation)/_components/my-projects/assets/vsim.png";
+import AutoGrid from "@/registry/new-york/AutoGrid/AutoGrid";
 import { cn } from "cn";
 import type { ComponentProps } from "react";
 
@@ -13,86 +15,45 @@ const projects: ProjectCardProps[] = [
   {
     title: "Anywrite",
     description:
-      "Official website for a anywrite application, a smart-keyboard tool that helps you write faster, smarter, and more efficiently.",
+      "One AI on your iPhone, Android, Mac and PC, with one memory of how you write. Say it in whatever language it comes to you, even two at once, and AnyWrite writes the message you meant, in any app.",
     href: "https://anywrite.ai",
-    status: "completed",
-    technologies: [
-      "NextJs 15",
-      "Typescript",
-      "TailwindCSS",
-      "Shadcn UI",
-      "Framer Motion",
-      "Next Intl",
-      "next-mdx-remote",
-    ],
     imageSrc: anywriteImg,
   },
   {
     title: "Vsim",
-    description: "Official website for a Vsim, a sms verification service.",
+    description:
+      "Online SMS verification service with virtual phone numbers from various countries around the world.",
     href: "https://vsimapp.com",
-    status: "completed",
-    technologies: [
-      "NextJs 15",
-      "Typescript",
-      "TailwindCSS",
-      "Shadcn UI",
-      "Framer Motion",
-      "Next Intl",
-      "Tanstack query",
-      "next-mdx-remote",
-    ],
-
     imageSrc: vsimImg,
   },
   {
     title: "AppleApps",
     description:
-      "platform for downloading applications,Not affiliated with Apple Inc. ",
+      "Find apps for the life between notifications. Explore the catalog, read documented app audits and compare your shortlist before downloading.",
     href: "https://www.appleapps.io",
-    status: "in progress",
-    technologies: [
-      "NextJs 15",
-      "Typescript",
-      "TailwindCSS",
-      "Shadcn UI",
-      "next-mdx-remote",
-    ],
-
     imageSrc: appleAppsImg,
   },
   {
     title: "KafshMe",
     description:
-      "An e-commerce website for a KafshMe, a platform for buying and selling high quality Shoes.",
+      "Experience handcrafted orthopedic shoes featuring ergonomic designs, genuine leather, and pressure-relieving heel cushions. Take a confident step toward healthier feet and a pain-free lifestyle.",
     href: "https://kafsh.me",
     status: "coming soon",
-    technologies: [
-      "NextJs 15",
-      "Typescript",
-      "TailwindCSS",
-      "Shadcn UI",
-      "Tanstack query",
-      "next-mdx-remote",
-    ],
-
     imageSrc: kafshMeImg,
   },
   {
     title: "Pingroom",
     description:
-      "Send a Ping to your room in one tap. Ask for a response when you need one.",
+      "One Tap, Everyone Knows. Quick updates, questions, and answers between people, apps, and AI. Short-form communication on iPhone, Android, and the web.",
     href: "https://pingroom.io",
-    status: "completed",
-    technologies: [
-      "NextJs 16",
-      "Typescript",
-      "TailwindCSS",
-      "Shadcn UI",
-      "Tanstack query",
-      "next-mdx-remote",
-    ],
     imageSrc: pingRoomImg,
+  },
+  {
+    title: "Stopify",
+    description:
+      "Play Stopify is a party game for iPhone and Android. Play with a visible or hidden timer and try to hit the buzzer at exactly the target time.",
+    href: "https://playstopify.com",
+    imageSrc: stopifyImg,
   },
   // {
   //   title: "SyncLine",
@@ -132,11 +93,19 @@ export default function MyProjects({
         </p>
       </header>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <AutoGrid
+        gap="1rem"
+        maxColCount={3}
+        minColSize="15rem"
+        as="ul"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {projects.map((p) => (
-          <ProjectCard key={p.title} {...p} />
+          <li key={p.title}>
+            <ProjectCard {...p} />
+          </li>
         ))}
-      </div>
+      </AutoGrid>
     </section>
   );
 }
