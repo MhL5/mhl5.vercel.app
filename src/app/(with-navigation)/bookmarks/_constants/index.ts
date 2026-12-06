@@ -772,6 +772,19 @@ const uiBookmarks: Bookmark[] = (
       tags: ["components", "blocks", "animation"],
       url: "https://www.scrolltide.co",
     },
+    {
+      title: "beautifului",
+      description: "Beautiful UI for AI-native interfaces.",
+      tags: ["components", "primitives", "animation", "ai"],
+      url: "https://www.beautifului.dev",
+    },
+    {
+      title: "rareui",
+      description:
+        "Rare UI is a free, open-source collection of rare animated React components. Browse them in action below and install any component with the shadcn CLI or MCP.",
+      tags: ["components"],
+      url: "https://www.rareui.com",
+    },
     // {
     //   title: "",
     //   description: "",
